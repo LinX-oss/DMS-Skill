@@ -1,0 +1,9 @@
+﻿id,baseline_status,proposed_status,baseline_value,proposed_value,outcome,proposed_minus_baseline,interpretation
+EX-01,pass,pass,4.3,3.2,Both pass,-1.1,better
+EX-02,pass,pass,2.8,2.8,Both pass,0.0,within
+EX-03,pass,pass,2.3,3.7,Both pass,1.4,worse
+EX-04,pass,fail,4.5,6.1,Baseline only,1.6,worse
+EX-05,fail,pass,6.4,3.9,Proposed only,-2.5,better
+EX-06,timeout,pass,,4.2,Proposed only,,excluded
+EX-07,fail,pass,7.1,4.0,Proposed only,-3.1,better
+EX-08,fail,fail,6.9,5.4,Neither passes,-1.5,better

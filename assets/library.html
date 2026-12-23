@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dms-library" content="D:/低温CMOS/Paper/NN/参考文献">
+<title>课题组原文与对读页 · DMS-Skill</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#162c41;font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:800px;margin:6vh auto;padding:24px}header{border-top:4px solid #0f4d92;display:flex;justify-content:space-between;flex-wrap:wrap;padding:12px 0;color:#365575}
+h1{font-size:clamp(25px,5vw,34px);line-height:1.35;overflow-wrap:anywhere;margin:26px 0 10px}a{color:#104f8b}section{background:white;padding:24px 26px;border:1px solid #d7e0e7;margin:16px 0;border-radius:6px}
+label{display:block;font-size:14px;color:#385572}input{font:inherit;width:100%;border:1px solid #c6d0d9;padding:9px 11px;border-radius:4px;margin:6px 0 14px;min-width:0}
+#open{display:inline-block;background:#0f4d92;color:white;padding:10px 20px;border-radius:4px;text-decoration:none;font-weight:600}
+#open[aria-disabled=true]{background:#707a85;cursor:not-allowed}#where{overflow-wrap:anywhere;color:#466278;font-size:14px}
+nav{display:flex;gap:10px 20px;flex-wrap:wrap}small,p{color:#455a71}code{font-size:14px;overflow-wrap:anywhere}
+h2{font-size:17px;margin:18px 0 8px}
+</style>
+</head>
+<body>
+<main>
+<header><strong>DMS-Skill　/　原文对读</strong><a href="baseline-lab.html">无需文献的图表练习 ↗</a></header>
+<h1 id="name">本机文献与对读页</h1>
+<div id="position"></div>
+<section>
+<label for="root">存放 PDF 与已生成对读页的本机目录</label>
+<input type="text" id="root" spellcheck="false">
+<a id="open" aria-disabled="true">打开原文</a>
+<div id="where" role="status"></div>
+</section>
+<nav id="resources" aria-label="本机成品页"></nav>
+<h2>换电脑或换目录后</h2>
+<p>把本机文献目录填入上方，核对显示的目标再打开。这里仅拼出本机路径，不会上传文件，也不会自动检查文件是否存在。修改输入只对当前页面有效。浏览器限制本机链接时，按下方文件名与页码在本机打开。</p>
+<p>要为本机固定新位置，可在技能目录运行 <code>python -B scripts/check_skill.py --bind "本机文献目录"</code>。脚本先核对已归档的原件和成品。没有文献时可直接读技能内笔记及图表练习。</p>
+<noscript>在技能的 references/corpus.md 中查原文件名。网址井号后的第一段标明图表、结论或原页位置。</noscript>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const resources=["课题组论文分类.html","课题组论文逐图对读.html","第四部分对比图练习.html","第五部分与结论对读.html","论文结论专项对读.html"];
+$("root").value=document.querySelector('meta[name="dms-library"]').content;
+for(const file of resources){
+  const link=document.createElement("a");
+  link.href="#open/"+encodeURIComponent(file);
+  link.textContent=file.replace(".html","");
+  $("resources").append(link);
+}
+function show(){
+  const dest=$("open"),path=$("where");
+  dest.removeAttribute("href");
+  dest.setAttribute("aria-disabled","true");
+  $("name").textContent="本机文献与对读页";
+  $("position").textContent="";
+  try{
+    const req=location.hash?decodeURIComponent(location.hash.slice(1)):"open/"+resources[0];
+    const [token,file,...rest]=req.split("/");
+    const pdf=/^[^/\\:#?<>"|*\u0000-\u001f]+\.pdf$/iu.test(file||"");
+    const key=token==="open"|| (pdf?/^page=[1-9]\d*$/:/^R\d{2,}(?:-[a-zA-Z0-9]+)?(?:~R\d{2,}(?:-[a-zA-Z0-9]+)?)?$/).test(token);
+    if(rest.length||!file||(!pdf&&!resources.includes(file))||!key)throw Error("请从文献索引选择正确的原文或成品页。");
+    $("name").textContent=file;
+    $("position").textContent=token==="open"?(pdf?"查看整篇论文":"从首页开始"):(pdf?"原 PDF 第 "+token.slice(5)+" 页":"定位到 "+token);
+    const base=$("root").value.trim().replace(/\\/g,"/").replace(/\/+$/,"");
+    if(!/^(?:[a-zA-Z]:\/[^/]|\/[^/])/.test(base)||/[#?<>|*"\u0000-\u001f]/.test(base)||base.split("/").some(x=>x==="."||x==="..")||base.replace(/^[a-zA-Z]:/,"").includes(":"))throw Error("请填写本机绝对目录。");
+    const root=base.split("/").map((x,i)=>i===0?x:encodeURIComponent(x)).join("/");
+    const url="file://"+(base.startsWith("/")?"":"/")+root+"/"+encodeURIComponent(file)+(token==="open"?"":"#"+token);
+    path.textContent=base+"/"+file+(token==="open"?"":"#"+token);
+    dest.textContent=pdf?"打开原文 PDF ↗":"打开成品页 ↗";
+    dest.href=url;
+    dest.removeAttribute("aria-disabled");
+  }catch(err){path.textContent=err.message}
+}
+$("root").addEventListener("input",show);
+window.addEventListener("hashchange",show);
+show();
+</script>
+</body></html>

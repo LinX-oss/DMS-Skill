@@ -1,0 +1,210 @@
+{
+  "R01": [
+    ["2右", "In this paper, we present a cryogenic eDRAM"]
+  ],
+  "R02": [
+    ["1右", "As shown in Fig. 5 (right), the minimum"],
+    ["1右", "Fig. 6 summarizes the performance of the proposed"]
+  ],
+  "R03": [
+    ["4右", "In conclusion, Table II summarizes the key"]
+  ],
+  "R04": [
+    ["6右", "In conclusion, by mapping the DC"],
+    ["7左", "Transformations between the Y-parameters and"],
+    ["7左", "Transformations between the S-, Y-, and Z-parameters"]
+  ],
+  "R05": [
+    ["5左", "In conclusion, this brief demonstrates cryogenic-PDK-guided"]
+  ],
+  "R06": [
+    ["5左", "In this section, we first present the"],
+    ["5左", "Fig. 4 shows the schematic of the"],
+    ["5右", "Replica columns 1 and 2 are used"],
+    ["5右", "Since the discharge speed of nMOS is"],
+    ["5右", "The VRNML generated in replica columns 1"],
+    ["6左", "Re-calibrated cryogenic BSIM device models are employed"],
+    ["6右", "As shown by the blue circle in"],
+    ["6右", "To further evaluate the dependence on search"],
+    ["6右", "Fig. 6(a) shows 10-k-point Monte Carlo (MC)"],
+    ["12左", "This work presents a 128 × 256"]
+  ],
+  "R07": [
+    ["5左", "This section presents the write and read"],
+    ["5左", "Fig. 5(a) shows the schematic of the"],
+    ["5左", "It should be noted that the “+1”"],
+    ["5右", "After data retention for 18 ms (the"],
+    ["5右", "For comparison, conventional cryogenic analog voltage-generator designs"],
+    ["5右", "After writing ternary data, we now introduce"],
+    ["5右", "1) Bitline Reference Voltage Configuration: Fig. 6(a)"],
+    ["6左", "The process of reference generation using the"],
+    ["6左", "Here, N represents the number of banks"],
+    ["6左", "2) Ternary Sense Amplifier: Fig. 7 illustrates"],
+    ["6右", "Compared with the dual-inverter SA in [4]"],
+    ["6右", "3) Read Operation: The detailed read operation"],
+    ["7左", "Fig. 8(a) shows the diagram of the"],
+    ["11右", "This work presents a 128 × 128"]
+  ],
+  "R08": [
+    ["2右", "We have quantitatively investigated the performance of"]
+  ],
+  "R09": [
+    ["9右", "In conclusion, this work elaborates a generic"]
+  ],
+  "R10": [
+    ["4右", "This work has successfully established and demonstrated"]
+  ],
+  "R11": [
+    ["4左", "We present a low-power DPLL for 77K"]
+  ],
+  "R12": [
+    ["3右", "In conclusion, we have demonstrated a 28nm"]
+  ],
+  "R13": [
+    ["3右", "Finally, by applying the main points"],
+    ["3右", "Governed by the same operational principle"]
+  ],
+  "R14": [
+    ["3右", "In summary, our structure-engineered VC-MTJ delivers"]
+  ],
+  "R15": [
+    ["11左", "The proposed fractional-N cascaded PLL was fabricated"],
+    ["11右", "As a proof-of-concept prototype for phase-domain noise"],
+    ["11右", "Fig. 21 shows the measured PN spectrum"],
+    ["12左", "In addition to the first-stage PLL PN,"],
+    ["12右", "In addition to PN and power benchmarks,"],
+    ["13右", "Finally, Table II provides an extended comparison"],
+    ["14左", "This article presents a cascaded fractional-N PLL"]
+  ],
+  "R16": [
+    ["6右", "To identify the dominant noise sources that"],
+    ["7左", "The sensing PMOS contributes both thermal and"],
+    ["7左", "The corresponding input-referred current-noise powers of the"],
+    ["7左", "The CTIA contributes both thermal and flicker"],
+    ["7左", "The corresponding input-referred current-noise powers are given"],
+    ["7左", "The comparator contributes both thermal noise and"],
+    ["7右", "The corresponding input-referred current-noise powers are given"],
+    ["7右", "The RO introduces timing uncertainty through phase"],
+    ["7右", "A single-stage RO inverter contributes both channel"],
+    ["7右", "After referring the resulting timing fluctuations to"],
+    ["7右", "For the RO-based TDC, the start and"],
+    ["7右", "The corresponding input-referred current-noise power due to"],
+    ["8左", "The reference-voltage noise includes the noise contributions"],
+    ["8左", "The corresponding input-referred current-noise variances are given"],
+    ["8左", "Assuming that the individual physical noise sources"],
+    ["8左", "Including the input-referred noise currents, the standard"],
+    ["8左", "By dividing the standard deviation of NI"],
+    ["8左", "To evaluate the analytical noise model and"],
+    ["8右", "At the minimum conversion time of 0.8"],
+    ["14左", "In this work, a PMOS-based cryo-CMOS temperature"]
+  ],
+  "R17": [
+    ["4右", "This paper presents a wideband cryogenic SiGe"]
+  ],
+  "R18": [
+    ["4右", "In conclusion, we present an asynchronous SAR ADC"]
+  ],
+  "R19": [
+    ["1右", "In conclusion, comparing with other state-of-arts"]
+  ],
+  "R20": [
+    ["10左", "This article proposes and demonstrates a single-stage"]
+  ],
+  "R21": [
+    ["4右", "In conclusion, by revealing the correlation"]
+  ],
+  "R22": [
+    ["5左", "In conclusion, the optimal bias condition for"]
+  ],
+  "R23": [
+    ["2左", "We further investigated the switching mechanism"]
+  ],
+  "R24": [
+    ["4右", "A comprehensive numerical simulation of the device"],
+    ["5左", "In order to study the bandwidth limiting"],
+    ["5左", "Following the described methodology, the RC bandwidth"],
+    ["5右", "The estimated transit-limited bandwidth generally increases with"],
+    ["5右", "The dominant factor in the simulation is"],
+    ["6左", "At cryogenic temperatures, incomplete ionization may slightly"],
+    ["6左", "The electric-field distributions shown in Fig. 12"],
+    ["6右", "Across the investigated temperature range, the device"],
+    ["6右", "At cryogenic temperatures, incomplete ionization lowers the"],
+    ["6右", "Under zero bias, the carrier transit time"],
+    ["6右", "We have demonstrated a MUTC-PD operating across"],
+    ["6右", "The analysis reveals that the conventional step-graded"]
+  ],
+  "R25": [
+    ["4左", "In this paper, we exploit deep learning"]
+  ],
+  "R26": [
+    ["6左", "This paper presents the design and experimental"]
+  ],
+  "R27": [
+    ["22右", "In Section V, we discuss the use"],
+    ["23左", "Recently, the discovery of the emerging topological"],
+    ["24左", "The magnetization switching due to the current-induced"],
+    ["24左", "Most recently, the magnetization switching through SOT"],
+    ["24右", "For the purpose of potential applications, it"],
+    ["24右", "To understand the giant SOT in TIs,"],
+    ["25右", "Table 2 compares the SOT-related performance between"],
+    ["25右", "Although energy-efficient magnetization switching via giant SOT"],
+    ["26左", "The discovery of current-induced giant SOT and"],
+    ["26右", "Although this three-terminal SOT-MRAM device shown in"],
+    ["27左", "As mentioned in Section III-B, the current-induced"],
+    ["27左", "The requirement of the external field can"],
+    ["27右", "Based on the above scenario, one method"],
+    ["28左", "In Section IV, we have outlined several"],
+    ["28左", "It is known that the AFM order"],
+    ["28右", "An alternative approach for ME-assisted magnetization switching"],
+    ["29左", "Another potential application using AFM is for"],
+    ["29左", "The higher precessional frequency of AFMs also"],
+    ["29右", "Additionally, there has been also new progress"],
+    ["30左", "In conclusion, we discussed the principles of"],
+    ["31右", "The emerging highly energy-efficient mechanisms discussed above"]
+  ],
+  "R28": [
+    ["2右", "In conclusion, we have quantified the VCMA"]
+  ],
+  "R29": [
+    ["2右", "This paper introduces an energy-efficient and thermal"]
+  ],
+  "R30": [
+    ["3右", "In this paper, the conduction integration"]
+  ],
+  "R31": [
+    ["3右", "To justify the advantage of the algorithm-hardware"],
+    ["3右", "Scaling discretization. As depicted in Fig. 5(a),"],
+    ["3右", "Scaling back-off. We conduct an ablation study"],
+    ["3右", "SBO parameter landscape. Fig. 5(c) illustrates the"],
+    ["4左", "Scaling with problem size. Fig. 5(d) characterizes"],
+    ["4左", "The circuit design is implemented by using"],
+    ["4左", "The simulation performance of the proposed system"],
+    ["4右", "Finally, we benchmark our Ising machine performance"],
+    ["4右", "This paper achieves algorithm-hardware co-optimization of a"]
+  ],
+  "R32": [
+    ["5左", "In conclusion, we demonstrate that the combination"]
+  ],
+  "R33": [
+    ["5右", "In conclusion, our investigation delved into"]
+  ],
+  "R34": [
+    ["1通栏", "We grow TIs, Bi2Se3"],
+    ["1通栏", "The demonstrations of the ultrahigh CS efficiency"]
+  ],
+  "R35": [
+    ["4右", "This article proposes a physics-guided, decoupled"]
+  ],
+  "R36": [
+    ["8右", "This article proposes a detuned compensation technique"]
+  ],
+  "R37": [
+    ["2右", "This paper introduces a new material platform"]
+  ],
+  "R38": [
+    ["3右", "In summary, we have successfully demonstrated GaAs"]
+  ],
+  "R39": [
+    ["8左", "This article presents the development of a"]
+  ]
+}

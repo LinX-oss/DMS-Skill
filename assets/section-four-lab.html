@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>读懂一组对照 · DMS 论文写作</title>
+<style>
+*{box-sizing:border-box}
+:root{--teal:#00685f;--navy:#20394c;--ink:#192f3f;--soft:#526572;--orange:#a14c18;--blue:#315b99;--rule:#d5dfde}
+body{margin:0;color:var(--ink);font:16px/1.62 "Microsoft YaHei","PingFang SC",sans-serif;background:#f3f5f1}
+main{max-width:1180px;margin:auto;padding:30px clamp(14px,4vw,52px)}
+.top,.refs,.intro,.legend,.arow,nav,.rowbuttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top,.intro{justify-content:space-between}.top{border-top:5px solid var(--teal);padding-top:14px;color:var(--teal);font-size:14px;letter-spacing:.04em}
+a{color:var(--teal);text-underline-offset:4px}a:hover{color:var(--orange)}
+h1{font-size:clamp(25px,3.4vw,36px);margin:20px 0 6px;letter-spacing:.015em}
+h2{font-size:clamp(21px,2.6vw,27px);margin:3px 0 8px;line-height:1.45}
+h3{font-size:15px;margin:0 0 6px;color:var(--teal)}
+p{margin:5px 0 14px}.muted,small{color:var(--soft)}small{font-size:13px}
+button{color:var(--navy);font:inherit;line-height:1.45;font-size:14px;border:1px solid #b6c9c9;border-radius:6px;background:#fff;padding:7px 12px;cursor:pointer}
+button[aria-pressed="true"]{color:white;background:var(--teal);border-color:var(--teal)}
+nav{margin:22px 0 16px;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{text-align:left;padding:11px 14px;font-weight:600;font-size:16px}
+nav button span{display:block;font:12px/1.7 Consolas,monospace;opacity:.84}
+button:hover{box-shadow:0 0 0 2px #88c7b7}button:focus-visible,a:focus-visible{outline:3px solid #d88646;outline-offset:3px}
+.sheet{border:1px solid var(--rule);background:#fff;border-radius:10px;padding:clamp(16px,3vw,30px)}
+.refs{font-size:14px;gap:14px}.intro{margin-bottom:8px}.intro small{font-weight:bold;color:var(--teal)}
+.context{margin-bottom:16px;color:#435a66}
+main .rowbuttons{gap:7px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:21px}
+#plot{padding:16px 0 0;min-width:0;border-top:1px solid var(--rule)}
+#interpret{padding:18px 22px 10px;background:#f2f7f5;border-radius:8px;min-width:0}
+.lead{font-size:21px;font-weight:bold;color:#183e49;line-height:1.5}
+.why{font-size:15px;color:#374c59}
+.caution{border-left:3px solid #cc7631;padding-left:12px;margin-top:14px;font-size:14px;color:#77401f}
+.example{margin-top:19px;border-top:1px solid var(--rule);padding-top:18px}
+blockquote{font:19px/1.55 Georgia,"Times New Roman",serif;margin:7px 0 0;color:#213641;max-width:90ch}
+.tip{font-size:14px;margin-top:16px;color:var(--soft)}.tip b{color:var(--teal)}
+.figure-title{font-size:16px;font-weight:600;color:var(--navy)}.legend{font-size:13px;color:var(--soft);gap:16px;margin:8px 0 10px}
+.legend i{display:inline-block;width:16px;height:11px;border-radius:2px;margin-right:6px}
+[data-color="teal"]{background:var(--teal)}
+[data-color="blue"]{background:var(--blue)}
+[data-color="cost"]{background:repeating-linear-gradient(115deg,#a6471a 0px,#a6471a 4px,#d98647 4px,#d98647 6px)}
+.value{font-size:16px;font-weight:bold;font-variant-numeric:tabular-nums}
+.arow{font-size:14px;justify-content:space-between;margin:14px 0 4px}
+.bar{display:flex;border-radius:3px;overflow:hidden;background:#f0f3f3;height:23px}
+.bar i{height:100%}
+.data{color:var(--soft);font-size:13px;margin-top:6px}
+.meter{margin-bottom:14px}
+table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:middle;overflow-wrap:anywhere}
+th{background:#f1f5f6;color:#3b5668}td:first-child{font-weight:bold}td.changed{background:#eaf5f1;color:#005f56;font-weight:600}
+td.same{color:#526572}td.limited{background:#fbf2e7;color:#884526}
+.foot{margin-top:18px;font-size:13px;color:var(--soft)}
+svg{width:100%;height:auto;display:block;overflow:visible}
+#points button{min-width:42px;padding:5px 9px;font-variant-numeric:tabular-nums}
+svg text{font:14px Arial,sans-serif;fill:#354f61}#points{gap:6px}
+@media(max-width:850px){.cols{grid-template-columns:1fr;gap:18px}nav{display:flex;gap:6px}nav button{flex:1 0 115px}}
+@media(max-width:560px){main{padding-top:15px}.sheet{padding:14px}.rowbuttons button{padding:7px 9px}nav button{font-size:14px;padding:8px 9px;flex:1 0 90px}.intro{gap:4px}.refs{gap:12px}#interpret{padding:14px}th,td{font-size:13px;padding:8px 5px}.lead{font-size:18px}blockquote{font-size:17px}.value{font-size:15px}.data{font-size:13px}svg text{font-size:17px}}
+@media print{body{background:white}main{padding:0}nav,.top a,.refs,.rowbuttons{display:none}.sheet{border:none;padding:0}.cols{grid-template-columns:1fr 1fr}.cols,.example{break-inside:avoid}}
+</style></head>
+<body><main>
+<div class="top"><strong>DMS-SKILL　/　第四部分</strong><a href="课题组论文分类.html?unit=comparisons">39 篇实验对照 →</a></div>
+<h1>同一组结果，换了基线还能怎样写？</h1>
+<p class="muted">切换对照条件，观察图、数字与英文结果句怎样一起变化。每例都可回到本地 PDF 核查。</p>
+<nav id="papers" aria-label="选择论文"></nav>
+<section class="sheet" aria-label="读图练习">
+<div class="intro"><small id="source"></small><div class="refs" id="refs"></div></div>
+<h2 id="title"></h2><p class="context" id="context"></p>
+<div class="rowbuttons" id="switch" role="group" aria-label="改变对照条件"></div>
+<div class="cols"><div id="plot"></div><aside id="interpret" aria-live="polite"></aside></div>
+<div class="example"><h3>据此可以怎样写　·　自拟英文示范</h3><blockquote lang="en" id="english"></blockquote></div>
+<div class="tip" id="tip"></div>
+</section>
+<p class="foot">图表根据论文标值重新编排，供写作训练。数值取自所标原表或图示，换算仅基于可见精度。英文示例与中文判断均为教学改写。稿件应使用自己的数据，并核对投稿要求。</p>
+<noscript>在浏览器中启用 JavaScript 可切换比较条件。逐篇文字记录见 DMS-Skill 的 section-four-comparisons.md。</noscript>
+</main><script>
+"use strict";
+const papers = @papers@;
+const data = @values@;
+const meta={
+ R12:["同频与同压","低温器件 · 电路仿真","固定了什么，才能说功耗降低？","第三节已说明器件在 77 K、0.6 V 能达到开关比目标。第四节把它放进 215 级环振。先确认两套方案都能达到指标，再比较代价。",["同频 · 总功耗","同压 · 能否工作","同频 · 动态分量","换成室温参照"],[[3,"Fig. 6"]]],
+ R35:["能力组合","自动建模 · 文献对照","哪些能力真正区分了三种方法？","第三节用 101 级环振做电路核验。第四节用 Table I 分别比较两条方法路线。切换参照，查看哪些维度可以写成优势。",["与两篇同时比较","对穷举法","对另一 FCN"],[[4,"Table I 与 Fig. 8"]]],
+ R22:["开关与代价","存储宏 · 仿真","读出误码率下降的同时，付出了什么代价？","第三节解释动态偏置优化（DBO）如何跟踪目标。第四节在两种感放上分别开关这个模块，再把读时间、面积和每比特能量放回同一张表。",["同感放 · OCSA","同感放 · LSA","不同实现 · 看取舍"],[[5,"Fig. 11 与 Table II"]]],
+ R10:["公共工作点","设计自动化 · 实现分析","频率上限和同频功耗，哪一项能逐点对照？","第三节讨论 17 种门的能量延迟积。第四节的对象换成同一处理器的两套实现。共同的时钟点可用来比较总功耗，额外的点只属于一套配置。",["250 MHz","500 MHz","667 MHz"],[[4,"Fig. 8 与 Table I"]]],
+ R25:["工况与反例","供电噪声建模 · 19 个任务","误差更小的任务较多，为什么平均误差仍可能更高？","第三节给训练目标。第四节先固定测试划分，再从两种负载参数分别检验线性模型和网络。选中一个采样点，同时读平均误差与逐项结果。",["Table I · 固定 β=0.6","Table II · 固定 α=2"],[[3,"Table I 与 Figs. 4–6"],[4,"Table II"]]]
+};
+const $=id=>document.getElementById(id);
+const keys=Object.keys(meta);
+let key='R12',mode=0,point=3;
+function buttons(id,items,selected,cb){
+ const box=$(id);box.replaceChildren();
+ items.forEach((name,i)=>{
+  const b=document.createElement('button');b.type='button';b.innerHTML=name;b.setAttribute('aria-pressed',String(i===selected));
+  b.onclick=()=>{cb(i);$(id).children[i]?.focus({preventScroll:true})};box.appendChild(b)
+ });
+}
+const table=(cols,rows)=>'<table><thead><tr>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(Array.isArray(c)?' class="'+c[1]+'"':'')+'>'+(Array.isArray(c)?c[0]:c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const legend=items=>'<div class="legend">'+items.map(([k,v])=>'<span><i data-color="'+k+'"></i>'+v+'</span>').join('')+'</div>';
+const chartTitle=t=>'<div class="figure-title">'+t+'</div>';
+function bar(name,value,max,unit,color,tail,parts){
+ return '<div class="meter"><div class="arow"><span>'+name+'</span><span class="value">'+value.toFixed(2)+' '+unit+'</span></div><div class="bar" aria-hidden="true">'+(parts||[[value,color]]).map(([v,c])=>'<i data-color="'+c+'" style="width:'+100*v/max+'%"></i>').join('')+'</div>'+(tail?'<div class="data">'+tail+'</div>':'')+'</div>'
+}
+function result(graph,lead,why,note,english,tip){
+ $('plot').innerHTML=graph;$('interpret').innerHTML='<h3>这组对照支持的判断</h3><div class="lead">'+lead+'</div><p class="why">'+why+'</p><div class="caution">'+note+'</div>';
+ $('english').textContent=english;$('tip').innerHTML='<b>写作提示　</b>'+tip;
+}
+const pct=(a,b)=>((a-b)*100/a).toFixed(2);
+function ro(){
+ if(mode===1){
+  result(chartTitle("77 K · 同为 0.6 V · Fig. 6a")+table(["实现","是否振荡","频率"],[["uLVT","未振荡","—"],["Cryo",["振荡","changed"],"610 MHz"]])+'<p class="data">uLVT 要达到同样的 610 MHz，需提高到 0.9 V。</p>',
+  "先证明可工作，再比较成本","对照在 0.6 V 失效。图中应明确标失效点或失效范围，再给另一方案的有效读数。","对照在这一条件下没有可比较的频率。填成 0 MHz 再计算提升倍数会失去物理意义。",
+  "At 77 K and 0.6 V, the simulated 215-stage Cryo-CMOS ring oscillator operated at 610 MHz. The uLVT oscillator required 0.9 V to reach the same frequency.",
+  "本句回答谁能工作。接下来切到同频，才能回答完成相同任务需要多少功耗。");return;
+ }
+ const [low,fresh,room]=data.R12,baseline=mode===3?room:low;
+ const d=mode===2?1:0;const diff=pct(baseline[d],fresh[d]);
+ let g=chartTitle('610 MHz · '+(d?'动态功耗':'总功耗及分量')+'（mW） · Fig. 6b')+legend(d?[['teal','动态功耗']]:[['teal','动态功耗'],['cost','静态功耗']]);
+ for(const [l,v] of [[mode===3?'uLVT · 298 K':'uLVT · 77 K · 0.9 V',baseline],['Cryo · 77 K · 0.6 V',fresh]]){
+   g+=bar(l,v[d],6,'mW','teal',d?'总功耗 '+v[0].toFixed(2)+' mW':'动态 '+v[1].toFixed(2)+'　静态 '+(v[0]-v[1]).toFixed(2)+' mW',d?null:[[v[1],'teal'],[v[0]-v[1],'cost']]);
+ }
+ g+='<p class="data">各条从 0 起，满宽为 6 mW。静态分量按总量减动态量核算。</p>';
+ if(mode===0)result(g,"同温、同频，总功耗约降 36%","(4.59 − 2.94) / 4.59 ≈ "+diff+"%。电压是为达到 610 MHz 各自所需的值。动态功耗下降，静态部分增加到 0.71 mW。","正文给 37%。按图中两位小数约为 36%，复用前需核底层数据。图上的 49% 指相对于室温 uLVT 的剩余比例。","At 77 K and 610 MHz, the simulated Cryo-CMOS ring oscillator drew 2.94 mW at 0.6 V, compared with 4.59 mW for the uLVT design at 0.9 V.","把读数、分母、仿真和工作点写在一起。正文报值与复算有出入时，可以先只写配对读数。");
+ if(mode===2)result(g,"动态分量约降 "+diff+"%","在同温同频下，4.57 与 2.23 mW 对应相同分量。减少的 2.34 mW 有一部分被额外静态功耗抵消。","总功耗还要加上静态部分。结论中的指标名要和相减的两项一致。","At 77 K and 610 MHz, the simulated dynamic power fell from 4.57 mW for the uLVT design to 2.23 mW for the Cryo-CMOS design.","分量解释变化来源，总量决定读者能获得的净收益。");
+ if(mode===3)result(g,"同频、跨温，总功耗约降 "+diff+"%","新值占室温参照的 "+(100*fresh[0]/room[0]).toFixed(2)+"%。这里同时改变器件与温度，所比较的是两套配置。","图中的约 49% 表示剩余比例。要比较 77 K 的两种工艺，请切回同温。","At 610 MHz, the simulated Cryo-CMOS oscillator at 77 K consumed 2.94 mW, about 49% of the 5.97 mW drawn by the uLVT oscillator at 298 K.","百分比后面要让读者知道是减少了多少，还是剩余多少。");
+}
+function network(){
+ const d=data.R35, idx=mode===0?[0,1,2]:[0,mode], labels=["工作","建模任务","温度范围","自动化","电路流片验证"];
+ const g=chartTitle("Table I · 两类方法的能力对照")+table(['维度',...idx.map(j=>d[j][0])],labels.slice(1).map((t,i)=>[t,...idx.map(j=>[d[j][i+1],j===0&&idx.slice(1).every(k=>d[k][i+1]!==d[j][i+1])?'changed':'same'])]))+'<p class="data">深绿色突出与所选参照均有区别的维度。单温也是技术范围，先把任务说明白。</p>';
+ const leads=["真正区分两类前作的是能力组合","对穷举法，自动化也是区分点","对 FCN，自动化这一项相同"];
+ const why=["物理引导网络覆盖多温、标称与统计任务，并给出流片核验。自动化这一行有一项并列。","所引穷举法只列 4 K 的典型任务。高自动化可以作为定性区别。","另一 FCN 也列高自动化。突出温度范围、统计任务与电路验证，比单独强调自动化更准确。"];
+ const sent=["Among the three approaches in Table I, only the proposed framework covers both nominal and statistical modeling across multiple temperatures and includes circuit tape-out validation.","Compared with the single-temperature exhaustive search in [20], the proposed framework extends automated extraction to nominal and statistical models over 4.2–298 K.","Both neural approaches are rated as highly automated in Table I. The proposed framework also covers statistical modeling across multiple temperatures and includes circuit-level validation on silicon."];
+ result(g,leads[mode],why[mode],"表内未按同一预算和数据集报告速度或误差。Fig. 8 验证环振响应，不能替代提参方法的统一评测。",sent[mode],"先读列标题，再按行问哪家已经具备这项能力。英文中的前作编号只供本例定位。");
+}
+function memory(){
+ const [a,b]=[[0,1],[2,3],[0,3]][mode].map(i=>data.R22[i]);
+ const metric=["配置","最大 BER","读取 / ns","宏面积 / mm²","读能量 / pJ·bit⁻¹"];
+ const val=(v,i)=>i===1?v.toExponential(2).replace('e-',' × 10⁻').replace(/⁻(\d)/,(_,n)=>'⁻'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(n)]):v.toFixed([0,0,1,3,2][i]);
+ const g=chartTitle("Table II · 1 Mb 宏仿真")+table(["指标",a[0],b[0]],metric.slice(1).map((m,j)=>{const i=j+1;return [m,val(a[i],i),[val(b[i],i),a[i]===b[i]?'same':b[i]<a[i]?'changed':'limited']]}))+'<p class="data">BER 取 25–125 °C 范围内的最大值，假定 σ/μ 为 5%。表中带 DBO 的裕量提取电路使用 1.1 V，其余使用 0.9 V。</p>';
+ if(mode===2){result(g,"这组比较回答实现取舍","两个配置在误码率上同处 10⁻³ 量级。LSA 加 DBO 的读时间更短，每比特读能量更低，宏面积略大。","感放类型与 DBO 状态都变了，不能把差值全部归给 DBO。","The simulated LSA with DBO required 0.75 pJ/bit and 2.8 ns per read, compared with 0.82 pJ/bit and 6.0 ns for the standalone OCSA.","如果要判断模块贡献，切换至同一种感放，给出开启与关闭的两列。");return}
+ const ratio=(a[1]/b[1]).toFixed(2),area=pct(a[3],b[3]).slice(1),eng=pct(a[4],b[4]).slice(1);
+ result(g,"最大 BER 降至原来的约 1/"+Math.round(a[1]/b[1]),"用关闭时的 BER 除以开启后的 BER 得 "+ratio+"。读时间保持 "+b[2].toFixed(1)+" ns。宏面积增加约 "+area+"%，每比特读能量增加约 "+eng+"%。","表中列的是 pJ/bit。这里比较单次读能量，并保留开启时的供电变化。","For the "+a[0]+" configuration, enabling DBO reduced the maximum simulated BER by a factor of about "+Math.round(a[1]/b[1])+" and increased read energy from "+a[4].toFixed(2)+" to "+b[4].toFixed(2)+" pJ/bit.","同一行读代价，同一感放内算开关差。面积取整宏面积列，局部模块面积占比另有分母。");
+}
+function processor(){
+ const [freq,a,b,x,y]=data.R10[mode];let g=chartTitle('0.9 V · '+freq+' MHz · 总功耗（mW）')+legend([['blue','298 K · LVT'],['teal','77 K · Cryo-VLSI']]);
+ if(a===null)g+='<p class="caution">298 K 最高 500 MHz，此处无同频数据。</p>';else g+=bar('298 K · LVT',a,20,'mW','blue','归一化面积 '+x.toFixed(4));
+ g+=bar('77 K · Cryo-VLSI',b,20,'mW','teal','归一化面积 '+y.toFixed(4))+'<p class="data">满宽为 20 mW。面积统一相对 77 K、250 MHz 实现表示。</p>';
+ if(a===null){result(g,'这里可比较的是频率上限','时序分析报告 77 K 频率上限约 667 MHz，298 K 为 500 MHz。只有 77 K 一侧列出了 19.11 mW。','共同频率只到 500 MHz。正文、图注和表用 666、666.7 和 667 MHz，仿写保留适当精度。','Timing analysis placed the maximum clock frequency at approximately 667 MHz for the 77 K implementation and at 500 MHz for the 298 K reference.','没有对应行时，换成两边都有数据的指标。');return}
+ result(g,'同频总功耗约降 '+pct(a,b)+'%','以 298 K 同频功耗作分母。按表中公共面积基准换回两者，面积相对 298 K 方案约减 '+pct(x,y)+'%。','工艺选项、温度和单元库同时改变，数字属于两套处理器实现。面积百分数相减和相对面积降幅的含义不同。','At '+freq+' MHz and 0.9 V, the estimated processor power was '+b.toFixed(2)+' mW for the 77 K implementation and '+a.toFixed(2)+' mW for the 298 K reference.','上一节 17 种门的 EDP 变化只用来提出系统级问题。此处用处理器的功耗、频率和面积重新作答。');
+}
+function scan(){
+ const d=mode?data.R25.beta:data.R25.alpha,k=mode?'β':'α',fixed=mode?'α=2':'β=0.6';
+ const x=i=>53+434*(d.x[i]-d.x[0])/(d.x.at(-1)-d.x[0]), y=v=>229-240*v, tag=i=>d.x[i].toFixed(mode?1:2), n=d.x.length;
+ const base=d.baseline[point],net=d.method[point],win=d.win[point],up=net<base,delta=Math.abs(base-net).toFixed(3);
+ const trail=(a,color,square)=>'<polyline fill="none" stroke="'+color+'" stroke-width="2.5" points="'+a.map((v,i)=>x(i)+','+y(v)).join(' ')+'" />'+a.map((v,i)=>'<g fill="'+color+'" stroke="white" stroke-width="1.2">'+(square?'<rect x="'+(x(i)-5)+'" y="'+(y(v)-5)+'" width="10" height="10"/>':'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="5.5"/>')+'</g>').join('');
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 529 275" role="img" aria-label="19 个任务的平均相对误差随 '+k+' 变化，连线只用于引导阅读。"><rect x="'+(x(point)-15)+'" y="20" width="30" height="210" fill="#fcead6"/>';
+ for(let i=0;i<5;i++){let v=i/5;svg+='<path d="M 50 '+y(v)+' H 495" fill="none" stroke="#d2dfde"/><text x="38" y="'+(y(v)+5)+'" text-anchor="end">'+v.toFixed(1)+'</text>'}
+ svg+=trail(d.baseline,'#315b99',true)+trail(d.method,'#00685f',false);
+ for(let i=0;i<n;i++)svg+='<text x="'+x(i)+'" y="252" text-anchor="middle">'+tag(i)+'</text>';
+ svg+='<text x="513" y="253">'+k+'</text></svg>';
+ const g=chartTitle('平均相对误差（%） · '+fixed)+legend([['blue','线性模型 [8]   ■'],['teal','网络   ●']])+svg+'<div id="points" class="rowbuttons" role="group" aria-label="选择采样点"></div><p class="data">浅色带为当前点，线段只引导阅读。点下方按钮可切换工况。</p>';
+ const msg=mode===0&&point===3?'第 5 项的误差从 1.407% 到 2.381%，抬高了均值。按项目数和按平均误差得出的排序可以不同。':point===n-1?'两表的共同端点 α=2、β=0.6 给出不同均值。Table I 为 0.778% 与 0.452%，Table II 为 0.773% 与 0.491%。必须指明出处。':'任务个数与均值取自同一表。图中曲线有交叉，未采样的点没有直接证据。';
+ result(g,k+'='+tag(point)+' 时，网络平均误差'+(up?'低':'高')+' '+delta+' 个百分点','线性模型 '+base.toFixed(3)+'%，网络 '+net.toFixed(3)+'%。按表中每项的印刷值配对，网络在 '+win+'/19 个任务的误差更低。',msg,
+ 'At '+k+' = '+tag(point)+' and '+fixed.replace('=',' = ')+', the mean relative error across the 19 benchmarks was '+net.toFixed(3)+'% for the neural network and '+base.toFixed(3)+'% for the linear model. '+(win?'The network had a lower error on '+win+' of the 19 benchmarks.':'The linear model had a lower error on all 19 benchmarks.'),'先给同口径的两侧读数，再报误差方向。Fig. 6 的单热点轨迹解释局部形态，19 项的比较由表中明细和总图承担。');
+ buttons('points',d.x.map((v,i)=>k+' '+tag(i)),point,i=>{point=i;draw()});
+}
+const drawers={R12:ro,R35:network,R22:memory,R10:processor,R25:scan};
+function draw(){
+ const [name,topic,title,context,choices,pages]=meta[key];
+ $('source').textContent=key+'　'+papers[key].venue+'　·　'+topic;
+ $('refs').innerHTML=pages.map(([p,t])=>'<a target="_blank" rel="noopener" href="'+papers[key].file+'#page='+p+'">'+t+' · p'+p+' ↗</a>').join('')+'<a href="课题组论文分类.html?unit=threefour&amp;q='+key+'&amp;open=pair#paper-'+key+'">段落对读 →</a>';
+ $('title').textContent=title;$('context').textContent=context;
+ buttons('papers',keys.map(k=>'<span>'+k+' · '+papers[k].venue+'</span>'+meta[k][0]),keys.indexOf(key),i=>{const next=keys[i];if(next!==key)location.hash=next});
+ buttons('switch',choices,mode,i=>{mode=i;point=i?data.R25.beta.x.length-1:3;draw()});
+ drawers[key]();
+}
+function init(){
+ const k=location.hash.slice(1).toUpperCase();
+ key=keys.includes(k)?k:'R12';mode=0;point=3;draw()
+}
+window.addEventListener('hashchange',init);init()
+</script></body></html>

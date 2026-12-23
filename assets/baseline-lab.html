@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>从图表到结论 · DMS-Skill</title>
+<style>
+:root{--paper:#f6f6f3;--ink:#16293d;--sub:#4f6275;--blue:#0f4d92;--r:#a44421;--rule:#d5dde1;--light:#eef4fa;--teal:#116d65;--sans:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px/1.63 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+main{width:min(1220px,94vw);margin:0 auto;padding-bottom:28px}
+h1,h2,h3,p,figure{margin:0}button,a{font:inherit;color:var(--blue);cursor:pointer}
+button{border:none;background:none;padding:0}a{text-underline-offset:3px}button:focus-visible,a:focus-visible{outline:3px solid #bc6c29;outline-offset:3px}
+header{display:flex;align-items:center;gap:16px;padding:21px 0 14px;border-top:4px solid var(--blue)}
+.brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;letter-spacing:.3px}
+.brand svg{width:33px;height:31px}
+header div:last-child{color:var(--sub);font-size:13px;margin-left:auto}
+h1{font-weight:680;font-size:clamp(24px,3.1vw,36px);letter-spacing:-.5px;line-height:1.32}
+.lead{font-size:15px;color:var(--sub);margin:7px 0 19px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:22px}
+nav button{border:1px solid var(--rule);border-radius:6px;padding:10px 14px;background:white;text-align:left;font-weight:600;line-height:1.4;color:var(--ink)}
+nav button small{font-size:11px;font-weight:600;letter-spacing:1px;display:block;color:var(--sub);margin-bottom:4px}
+nav button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+nav button[aria-pressed=true] small{color:#c6d9ea}nav button:hover{border-color:var(--blue)}
+.block{background:white;border:1px solid var(--rule);border-radius:8px;padding:20px 23px;min-width:0}
+.content{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(0,1fr);align-items:start;gap:18px}
+.charthead,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h2{font-size:clamp(17px,1.8vw,22px);line-height:1.45;letter-spacing:.1px}
+.stamp{color:var(--teal);font-size:13px;font-weight:620}
+.synthetic{color:var(--r)}.choices{display:inline-flex;background:#eff2f4;border-radius:5px;padding:3px;gap:2px;max-width:100%;margin:10px 0 0}
+.choices button{padding:5px 11px;font-size:14px;font-weight:600;color:var(--sub);border:1px solid transparent;border-radius:4px}
+.choices button[aria-pressed=true]{background:white;border-color:#cdd7df;box-shadow:0 1px 3px #1a3c5410;color:var(--blue)}
+#plot{margin:7px 0 0}#zoom{display:none}
+@media screen and (max-width:650px){#zoom{display:inline-block}#plot.enlarged{overflow-x:auto;scrollbar-gutter:stable;outline:1px solid var(--rule)}#plot.enlarged svg{min-width:620px}}#plot svg{width:100%;height:auto;display:block}.gray #plot svg{filter:grayscale(1)}
+.actions{color:var(--sub);display:flex;align-items:center;gap:12px;font-size:13px;flex-wrap:wrap}
+.actions button{display:inline-flex;gap:6px;align-items:center;color:var(--blue);font-weight:600}
+.actions button:hover{text-decoration:underline;text-underline-offset:4px}
+#grade[aria-pressed=true]{color:var(--ink);text-decoration:underline}
+#read{font-size:14px;color:#374d62;border-left:3px solid #5782ae;padding:3px 0 3px 11px;margin:4px 0 14px}
+.tablearea{padding-top:14px;margin-top:17px;border-top:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;margin:8px 0;line-height:1.45;font-size:14px}
+caption{text-align:left;font-size:15px;font-weight:650;padding-bottom:9px}
+th,td{padding:7px 5px;text-align:right;border-bottom:1px solid #e1e6e8;overflow-wrap:anywhere}
+th{font-weight:600}thead th{border-top:1.5px solid #2a4d68;border-bottom:1px solid #8195a4;color:#324960;font-size:13px}
+tbody tr:last-child>*{border-bottom:1.5px solid #2a4d68}
+tbody tr[data-sel=true]{background:var(--light);color:#103f70}
+th:first-child,td:first-child{text-align:left}
+.foot{color:var(--sub);font-size:13px}
+aside{min-width:0}.result{padding:18px 21px 19px;border-radius:8px 8px 0 0;background:#e5eff8;border-top:3px solid var(--blue)}
+.result .tag{color:var(--blue);letter-spacing:.5px;font-weight:600;font-size:13px;line-height:1.4}
+.result h2{font-size:clamp(21px,2vw,27px);margin:6px 0 8px;color:#103f71}
+.result p{font-size:15px;line-height:1.72}
+.copy{border-top:none;border-radius:0 0 8px 8px}
+.copy h3,.tablearea h3{font-size:14px;font-weight:700;color:var(--ink)}
+.copy h3{display:flex;gap:7px;align-items:center;margin-bottom:5px}
+.copy section+section{margin-top:15px;padding-top:14px;border-top:1px solid #dfe5e8}
+.copy h3 b{font-size:12px;letter-spacing:.5px;color:var(--teal)}
+.copy p{font-size:14px;color:#374d62}
+.copy .eng{font:17px/1.52 Georgia,"Times New Roman",serif;color:#172d40;overflow-wrap:anywhere}
+.copy .alert{color:var(--r)}.sources{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;margin-top:12px}
+footer{font-size:13px;display:flex;gap:9px;justify-content:space-between;flex-wrap:wrap;padding-top:17px;color:var(--sub)}
+#message{min-height:1em;color:var(--teal);font-size:12px}
+@media(max-width:920px){.content{grid-template-columns:1fr}.block{padding:18px}nav{grid-template-columns:repeat(3,1fr)}#plot{max-width:710px;margin:8px auto}.result h2{font-size:23px}}
+@media(max-width:520px){main{width:94vw}.block{padding:14px 12px}header{padding-top:13px}.brand{font-size:13px}header div:last-child{font-size:11px}.lead{font-size:14px;margin-bottom:13px}
+nav{grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:14px}nav button{font-size:14px;padding:8px}nav button small{font-size:10px;margin-bottom:2px}
+
+.choices button{font-size:13px;padding:6px 7px}.choices{width:100%}.choices>*{flex:1}th,td{font-size:12px!important;padding:6px 3px}.result{padding:14px}.copy .eng{font-size:16px}.actions{gap:13px}}
+@media print{body{background:white}main{width:100%}header{padding:7px 0}.lead,nav,.actions,footer,#message,.sources{display:none}.block{padding:9px 12px}.choices button[aria-pressed=false]{display:none}.content{grid-template-columns:1.3fr 1fr;gap:10px}.result{border:1px solid var(--rule);padding:12px}.result h2{font-size:18px}.result p,.copy p,.copy .eng,th,td,thead th,#read{font-size:11px}.copy section+section{margin-top:9px;padding-top:8px}.copy{border-top:1px solid var(--rule)}.block,figure,table,.copy section{break-inside:avoid}h1{font-size:23px}.tablearea{padding-top:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M3 3v24h29" stroke="#132e46" fill="none" stroke-width="2"/><path d="M6 20l7-6 8 1 10-5" stroke="#6c7885" stroke-dasharray="4 2" fill="none" stroke-width="2.4"/><path d="M6 18l7-3 8-9 10-2" stroke="#0f4d92" fill="none" stroke-width="2.8"/><circle cx="21" cy="6" r="3" fill="#0f4d92"/></svg>DMS-Skill</div><div>科研写作　/　比较图与表</div></header>
+<h1>换一个对照，结论怎么写？</h1>
+<p class="lead">选择一个问题，切换图上方的比较条件。先读图里的差距，再用表核对原值，最后看英文怎样限定优势。</p>
+<nav aria-label="选择案例">
+<button id="power"><small>R12 · 工艺与电路</small>同频省了多少功耗</button>
+<button id="ber"><small>R22 · 代价与收益</small>误码率与读能量</button>
+<button id="scope"><small>R35 · 自动提参</small>能力表能证明什么</button>
+<button id="dynamic"><small>教学数据 · 动态模型</small>恢复窗与全程</button>
+<button id="coverage"><small>教学数据 · 自动化</small>完成率与配对误差</button>
+<button id="budget"><small>教学数据 · 优化</small>同预算与同目标</button>
+</nav>
+<div class="content">
+<article class="block">
+<div class="charthead"><h2 id="question"></h2><span class="stamp" id="origin"></span></div>
+<div class="choices" role="group" aria-label="改变比较条件" id="switches"></div>
+<figure><div id="plot"></div><figcaption id="read"></figcaption></figure>
+<div class="actions"><button id="zoom" aria-pressed="false" aria-controls="plot">放大图</button><button id="grade" aria-pressed="false">查看灰度</button><button id="vector">导出 SVG</button><button id="tablefile">导出表格 CSV</button><span id="message" role="status"></span></div>
+<section class="tablearea"><table id="data"></table><p id="note" class="foot"></p></section>
+</article>
+<aside>
+<div class="result" role="status" aria-live="polite"><div class="tag" id="judge"></div><h2 id="answer"></h2><p id="claim"></p></div>
+<div class="block copy">
+<section><h3><b>01</b> 先把什么画在一起</h3><p id="how"></p></section>
+<section><h3><b>02</b> 图注示范</h3><p id="caption" class="eng" lang="en"></p></section>
+<section><h3><b>03</b> 正文结果句</h3><p id="sentence" class="eng" lang="en"></p></section>
+<section><h3 class="alert">证据边界</h3><p id="limit"></p><div class="sources" id="source"></div></section>
+</div>
+</aside>
+</div>
+<footer><span>原文案例按标数另绘，英文为教学改写。教学数据不得写入论文。</span><a href="library.html">本机论文与图表来源 ↗</a></footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.getElementById(s);
+const ink='#16293d',blue='#0f4d92',muted='#505f6d',teal='#00675e',cost='#a44421',grid='#d9e1e6',light='#eaf2f9';
+const fix=(n,d=1)=>n.toFixed(d),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const text=(x,y,s,col=ink,size=15,a='start',w=400)=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(s)+'</text>';
+const line=(x,y,a,b,stroke=grid,w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-dasharray="'+(d||'none')+'"/>';
+const rect=(x,y,w,h,col,border='none',rad=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'" stroke="'+border+'" rx="'+rad+'"/>';
+const circle=(x,y,r,c,f='white')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" fill="'+f+'" stroke-width="2.1"/>';
+function axis(l,r,base,steps,map){
+ let s='';
+ for(const [v,label] of steps){const x=map(v);s+=line(x,41,x,base)+text(x,base+20,label,muted,14,'middle')}
+ return s+line(l,base,r,base,ink,1.4);
+}
+function wrap(body,title,label,h=265){
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="620" height="'+h+'" viewBox="0 0 620 '+h+'" role="img" aria-label="'+esc(title)+'" font-family="Arial,Microsoft YaHei,sans-serif"><title>'+esc(title)+'</title><defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M0 7L7 0 M-1 1L1 -1 M6 8L8 6" stroke="#56687b" stroke-width="1.5"/></pattern></defs><rect width="620" height="'+h+'" fill="white"/>'+body+text(10,h-6,label,muted,12)+' </svg>';
+}
+const charts={
+ power:{title:'哪个基线能支持同温功耗优势？',origin:'R12 · Fig. 6 · 仿真',opts:['同温同频','换成室温参照'],make(i){
+ const a=i?{t:298,p:5.97,d:5.01}:{t:77,p:4.59,d:4.57},p={t:77,p:2.94,d:2.23};
+ const diff=fix(a.p-p.p,2),pct=fix(100*(1-p.p/a.p)),same=!i;
+ const x=v=>154+v*63;
+ let g=text(154,24,'Total power at 610 MHz (mW)',ink,16,'start',600)+
+ axis(154,x(6),190,Array.from({length:7},(_,j)=>[j,j]),x);
+ for(const [j,t] of [a,p].entries()){
+ const y=54+74*j,c=j?blue:muted;
+ g+=text(10,y+16,j?'Cryo':'uLVT',c,18,'start',700)+text(10,y+37,t.t+' K',c,15)+rect(154,y,x(t.d)-154,40,j?'#c5dbf1':'#e1e5e8',c)+rect(x(t.d),y,x(t.p)-x(t.d),40,c,c)+text(x(t.p)+9,y+26,fix(t.p,2),c,18,'start',700)
+ }
+ g+=rect(154,222,23,11,'white',muted)+text(185,233,'Dynamic',ink,14)+rect(295,222,23,11,muted)+text(326,233,'Static by difference',ink,14);
+ return {
+ svg:wrap(g,this.title,'Replotted from R12, Fig. 6(b)   /   simulated 215-stage oscillator   /   '+a.t+' K vs 77 K'),
+ read:'条形末端标的是总功耗。浅色是动态分量，深色由总功耗减动态分量得到。两次比较保持横轴量程相同。',
+ tableTitle:'图旁短表　相同频率下的分量与总量（mW）',
+ table:[['电路','温度','动态','静态估算','总功耗'],...[a,p].map((r,j)=>[j?'Cryo':'uLVT',r.t+' K',fix(r.d,2),fix(r.p-r.d,2),fix(r.p,2)])],sel:1,
+ note:'215 级环振仿真。静态分量按图上已舍入的读数作差。'+(same?'77 K 下同为 610 MHz，uLVT 用 0.9 V，Cryo 用 0.6 V。':'此处 uLVT 在 298 K，Cryo 在 77 K，比较两套同频配置。'),
+ judge:same?'匹配温度与频率':'改变了温度和器件配置',
+ answer:'总功耗约降 '+pct+'%',
+ claim:'从 '+fix(a.p,2)+' 到 2.94 mW，少了 '+diff+' mW。'+(same?'两者都在 77 K，但达到目标频率的供电不同。静态功耗上升的代价也可以从图上读出。':'这个比例比较了两套运行配置。温度也变了，无法把较大的降幅归给单独的工艺改动。'),
+ how:'先用频率曲线确认两套电路都能达到 610 MHz，再从同频点读总功耗。图给出分量，表保留两位小数和条件。',
+ caption:'Simulated dynamic and static power of 215-stage ring oscillators at 610 MHz. The uLVT reference operates at '+a.t+' K and the Cryo design at 77 K.',
+ sentence:same?'At 77 K and 610 MHz, the simulated Cryo oscillator drew 2.94 mW at 0.6 V, compared with 4.59 mW for the uLVT oscillator at 0.9 V.':'At 610 MHz, the simulated Cryo oscillator at 77 K drew 2.94 mW, compared with 5.97 mW for the uLVT oscillator at 298 K.',
+ limit:same?'按图中标数算得 35.9%，取整约 36%。原文报 37%。核对原始数据前，优先写两组功耗原值。':'2.94 / 5.97 约为 49.2%，这是剩余比例。降幅约 50.8%。不能将它称为同温下的工艺收益。',
+ source:'R12-F6',sourceLabel:'核对 R12 图 6 与图注'};
+ }},
+ ber:{title:'固定感放后，代价在哪里？',origin:'R22 · 表 II · 仿真',opts:['固定 OCSA','固定 LSA'],make(i){
+ const r=i?{a:'LSA',b:0.158,p:0.00216,bt:'0.158',pt:'2.16×10⁻³',e:0.70,y:0.75,area:0.319,area2:0.332,ns:'2.8'}:
+ {a:'OCSA',b:0.00345,p:0.0000871,bt:'3.45×10⁻³',pt:'8.71×10⁻⁵',e:0.82,y:0.87,area:0.321,area2:0.334,ns:'6.0'};
+ const ratio=fix(r.b/r.p),ad=fix(100*(r.area2/r.area-1)),ed=fix(100*(r.y/r.e-1));
+ const x=v=>135+88*(Math.log10(v)+5),xt=['10⁻⁵','10⁻⁴','10⁻³','10⁻²','10⁻¹','1'];
+ let g=text(135,25,'Maximum BER   /   '+r.a+'   /   log scale',ink,16,'start',600)+axis(135,575,180,xt.map((v,k)=>[10**(k-5),v]),x);
+ g+=line(x(r.b),75,x(r.p),143,muted,2.5,'5 4')+text(9,80,'DBO off',muted,17,'start',600)+text(9,148,'DBO on',blue,17,'start',600);
+ g+=rect(x(r.b)-6,69,12,12,'white',muted)+circle(x(r.p),143,6,blue,blue)+text(x(r.b),58,r.bt,muted,15,'middle',600)+text(x(r.p)+15,154,r.pt,blue,16,'start',600);
+ g+=text(135,231,'Energy per bit',ink,15)+text(268,231,fix(r.e,2)+' → '+fix(r.y,2)+' pJ  (+'+ed+'%)',cost,16,'start',600);
+ return {
+ svg:wrap(g,this.title,'Replotted from R22, Table II   /   simulated MRAM   /   25–125 °C'),
+ read:'横轴取对数，向左代表误码率下降。两个点固定使用 '+r.a+'，只比较两种 DBO 配置。斜虚线连接一对读数，不代表中间状态。',
+ tableTitle:'配对对照　同一感放的关闭与启用',
+ table:[['DBO','最大 BER','读时间 ns','面积 mm²','能量 pJ/bit'],['关闭',r.bt,r.ns,fix(r.area,3),fix(r.e,2)],['启用',r.pt,r.ns,fix(r.area2,3),fix(r.y,2)]],sel:1,
+ note:'28 nm、1 Mb，σ/μ = 5%。面积为整宏面积。启用时裕量提取电路使用 1.1 V，其余供电为 0.9 V。',
+ judge:'同一感放内比较最大模拟 BER',answer:'误码率降至原来的约 1/'+ratio,
+ claim:'读时间保持 '+r.ns+' ns。宏面积增加约 '+ad+'%，每比特读能量增加约 '+ed+'%。这两个代价决定了较低误码率是否值得。',
+ how:'图 11 负责定位温度、变异与误码率的关系。表 II 负责跨温区最大值和真实代价。只有同类感放的开关两列能直接回答当前问题。',
+ caption:'Maximum simulated bit error rate for the '+r.a+' configuration with and without DBO across 25–125 °C. The horizontal axis is logarithmic.',
+ sentence:'For the '+r.a+' configuration, DBO reduced the maximum simulated BER from '+r.bt+' to '+r.pt+'. Read energy increased from '+fix(r.e,2)+' to '+fix(r.y,2)+' pJ/bit at a read time of '+r.ns+' ns.',
+ limit:'表中读数是指定范围内的最大 BER，不能换成阵列良率。横向跨感放时读时间也变了，需要重新说明比较对象。',
+ source:'R22-T2',sourceLabel:'核对 R22 表 II 与两条脚注'};
+ }},
+ scope:{title:'对手也能自动化，优势还剩什么？',origin:'R35 · 表 I 与图 8',opts:['FCN 对照','穷举法对照'],make(i){
+ const prior=i?'Search':'FCN',prev=i?'4 K':'298 K';
+ const y=[69,115,161,207];
+ let g=text(10,25,'Reported scope',ink,16,'start',600)+text(297,25,prior,muted,16,'middle',700)+text(494,25,'FNN / MLP',blue,16,'middle',700);
+ const vals=[['Tasks','Typical','Typical + statistical'],['Temperature',prev,'4.2–298 K · multiple'],['Automation',i?'Low':'High','High'],['Chip validation','No','Yes']];
+ vals.forEach((r,j)=>{
+ const same=r[1]===r[2];
+ g+=text(10,y[j]+5,r[0],ink,16)+rect(196,y[j]-19,202,37,'#f2f4f6','none',3)+rect(404,y[j]-19,207,37,same?'#f2f4f6':light,same?'none':blue,3)+text(297,y[j]+5,r[1],muted,16,'middle',500)+text(508,y[j]+5,r[2],same?muted:blue,16,'middle',same?500:600)
+ });
+ return {
+ svg:wrap(g,this.title,'Reported by R35, Table I   /   outlines mark different entries, not numerical rankings',254),
+ read:'先读任务和温区，再看芯片验证。描边只标记表中不同的报告项。'+(i?'原表把穷举法标为低自动化。':'两列自动化都是 High，不应靠这一行区分贡献。'),
+ tableTitle:'能力表　哪些信息来自原文，哪些还不能比',
+ table:[['原表来源','任务','温度','流片验证','同协议计时'],[i?'[20] 穷举':'[9] FCN','标称',prev,'否','NR'],['本文 FNN/MLP','标称与统计','4.2–298 K','是','NR']],sel:1,
+ note:'NR 指 R35 表 I 未列统一端到端计时。原表的 No 按原表记载。引用对方研究范围前需回到相关原文。温区跨度不表示测过所有中间温度。',
+ judge:'文献报告的能力组合',answer:'多温提取、统计任务与电路核验',
+ claim:(i?'换成穷举法，自动化等级也有差别。':'保留同样高自动化的强对照。')+'把优势放在同一流程内同时验证的任务上，再用图 8 的 101 级环振实测对照说明下游用途。',
+ how:'用表定位任务与范围。另画代表器件回代和总体误差，再接环振实测与预测。能力表不能独立证明电路预测有多准。',
+ caption:'Reported extraction tasks, temperature coverage and chip-level validation in R35 and the selected prior study. No matched runtime is provided in the source table.',
+ sentence:(i?'The cited search procedure was reported for typical extraction at 4 K. ':'Both workflows were classified as highly automated. ')+'The decoupled model covered typical and statistical extraction at multiple temperatures from 4.2 to 298 K. Measurements from a 101-stage ring oscillator provided a circuit-level check.',
+ limit:'训练轮数、网络推理时间和总提参时间是不同量。没有同一任务与预算下的端到端计时，不写加速倍数。工艺角包络也不能代替标称预测误差。',
+ source:'R35-T1~R35-F8',sourceLabel:'并看 R35 表 I 与图 8'};
+ }},
+ dynamic:{title:'局部改善能写成全程更准吗？',origin:'合成示例 · 5 条轨迹',opts:['预定恢复窗','完整轨迹'],make(i){
+ const br=[8,9,7,10,6],pr=[4,5,3,6,7],bl=[1,2,1,2,1],pl=[2,3,2,3,2];
+ const mix=(a,b)=>a.map((v,k)=>(v*2+b[k]*8)/10),mean=a=>a.reduce((sum,v)=>sum+v,0)/a.length;
+ const allB=mix(br,bl),allP=mix(pr,pl),b=i?allB:br,p=i?allP:pr;
+ const diff=p.map((v,j)=>+(v-b[j]).toFixed(3)),win=diff.filter(v=>v<0).length,tie=diff.filter(v=>v===0).length;
+ const x=v=>96+(v+5)*67;
+ let g=text(96,20,'Proposed − baseline MAE (mV)',ink,16,'start',600)+axis(96,x(2),213,[-5,-4,-3,-2,-1,0,1,2].map(v=>[v,v]),x);
+ g+=line(x(0),36,x(0),213,ink,1.6)+text(105,39,'Lower error ←',teal,13)+text(559,39,'→ Higher',cost,13,'end');
+ diff.forEach((v,j)=>{const y=58+j*34,c=v<0?blue:v>0?cost:muted;g+=text(8,y+4,'Trace '+(j+1),ink,15)+line(x(0),y,x(v),y,c,3)+circle(x(v),y,5.5,c,v===0?'white':c)+text(x(v)+(v<0?-11:11),y+5,(v>0?'+':'')+String(v),c,15,v<0?'end':'start',600)});
+ return {
+ svg:wrap(g,this.title,'SYNTHETIC DATA   /   '+(i?'full record':'fixed recovery window')+'   /   free-running predictions',265),
+ read:'每点是一条留出轨迹的配对差。横轴固定，左侧表示本文误差较低。'+win+' 条改善，'+tie+' 条相同，'+(5-win-tie)+' 条变差。',
+ tableTitle:'分窗核算　先逐轨迹算 MAE，再跨轨迹平均',
+ table:[['区间','权重','基线 mV','本文 mV','差值 mV'],...[[br,pr,'恢复窗','2/10'],[bl,pl,'其余时段','8/10'],[allB,allP,'全程','10/10']].map(([a,z,name,w])=>[name,w,fix(mean(a),2),fix(mean(z),2),(mean(z)>mean(a)?'+':'')+fix(mean(z)-mean(a),2)])],sel:i?2:0,
+ note:'教学数据。每条轨迹 10 个等权样点，事先约定的恢复窗占 2 点。共同初态，连续预测，不用真值重置。各轨迹等权，MAE 按两段实际样点数加权。',
+ judge:i?'全程比较 · 不能泛化局部优势':'局部比较 · 只对预定窗口成立',
+ answer:i?'全程 MAE 增加 '+fix(mean(p)-mean(b),2)+' mV':'恢复窗 MAE 降低 '+fix(100*(1-mean(p)/mean(b)))+'%',
+ claim:'基线 '+fix(mean(b),2)+' mV，本文 '+fix(mean(p),2)+' mV。'+(i?'其余时段误差上升，足以抵消恢复窗的改善。不能把贡献写成全时域精度提高。':'五条轨迹中有一条退化。把有效时间窗写进摘要，在结果段同时报全程代价。'),
+ how:'真实稿先画完整输入和响应，标出窗口，再放有符号残差。这里展示第三格的跨轨迹配对差。若每步输入真值，图注与主张都要换成一步预测。',
+ caption:'Paired differences in mean absolute error over the '+(i?'full record':'prespecified recovery interval')+' for five synthetic traces. Both models run from the same initial conditions without state resets.',
+ sentence:i?'Over the full record, the mean MAE increased from 2.72 to 2.92 mV. Four traces showed no net change and one exhibited a higher error.':'Within the prespecified recovery interval, the mean MAE fell from 8.00 to 5.00 mV. The full-record average increased by 0.20 mV.',
+ limit:'只在看过最大差距后才选出的窗口须标为探索性，再用独立数据复核。这里的数值完全由教学数组计算。',
+ sourceLabel:'教学示例，非论文实测'};
+ }},
+ budget:{title:'同样预算和同一目标分别读哪里？',origin:'合成示例 · 单次校准',opts:['固定调用数','固定误差要求'],make(i){
+ const calls=[10,20,30,40,50],b=[8.4,6.8,5.0,3.8,2.7],p=[9.5,4.6,3.8,2.9,3.2];
+ const target=4,idx=2,ib=b.findIndex(v=>v<=target),ip=p.findIndex(v=>v<=target);
+ const x=j=>86+111*j,y=v=>253-(v-2)*23.5;
+ let g=text(15,25,'Validation MAE (mV)',ink,16,'start',600);
+ g+=line(285,20,315,20,muted,2,'6 4')+rect(296,16,8,8,'white',muted)+text(322,25,'Baseline',muted,14);
+ g+=line(423,20,453,20,blue,2.4)+circle(438,20,4,blue,blue)+text(461,25,'Proposed',blue,14);
+ if(!i)g+=rect(x(idx)-16,52,32,201,'#eaf2f9');
+ for(let v=2;v<=10;v+=2)g+=line(56,y(v),560,y(v),grid)+text(44,y(v)+5,v,muted,14,'end');
+ g+=line(56,52,56,253,ink,1.2)+line(56,253,560,253,ink,1.2);
+ for(let j=0;j<calls.length;j++){
+ const highlighted=i?[ip,ib].includes(j):j===idx;
+ g+=line(x(j),253,x(j),259,ink)+text(x(j),278,calls[j],highlighted?ink:muted,15,'middle',highlighted?700:400)
+ }
+ if(i){
+ g+=line(56,y(target),560,y(target),cost,1.7,'4 4');
+ for(const j of [ip,ib])g+=line(x(j),y(target),x(j),253,cost,1.5,'4 3');
+ }else g+=line(x(idx),52,x(idx),253,teal,1.3,'4 4');
+ for(const [j,v] of [b,p].entries()){
+ for(let k=1;k<v.length;k++)g+=line(x(k-1),y(v[k-1]),x(k),y(v[k]),j?blue:muted,j?2.5:2.1,j?'':'6 4');
+ for(let k=0;k<v.length;k++){
+ if(i?k===(j?ip:ib):k===idx)g+=circle(x(k),y(v[k]),10,i?cost:teal,'none');
+ g+=j?circle(x(k),y(v[k]),4.5,blue,blue):rect(x(k)-5,y(v[k])-5,10,10,'white',muted);
+ }
+ }
+ g+=text(348,87,i?'Target: MAE ≤ 4 mV':'Budget: 30 calls',i?cost:teal,15,'start',600)+text(348,112,i?'40 → 30 calls':'5.0 → 3.8 mV',ink,19,'start',700);
+ g+=text(308,301,'Cumulative simulator calls',ink,15,'middle',600);
+ return {
+ svg:wrap(g,this.title,'SYNTHETIC DATA   /   one calibration run per method   /   five recorded checkpoints',331),
+ read:i?'横线是 4 mV 要求。圆圈标出各自第一次记录到达标的检查点。两条竖线在横轴上相差 10 次调用。':'竖线固定在第 30 次调用。只沿这条线读两法的误差。第 10 和第 50 次的排序都相反。',
+ tableTitle:'图旁短表　相同检查点的验证误差',
+ table:[['调用数','基线 mV','本文 mV','本文 − 基线 mV'],...calls.map((n,j)=>[n,fix(b[j]),fix(p[j]),(p[j]>b[j]?'+':'')+fix(p[j]-b[j])])],sel:i?[ib,ip]:idx,
+ note:'同一校准任务、初值和验证集。每 10 次调用检查一次，线段只引导读图。调用数不计作墙钟时间。两条曲线各来自一次构造的运行。',
+ judge:i?'同一目标 · 读横向差距':'同一预算 · 读纵向差距',
+ answer:i?'首个达标检查点少用 '+(calls[ib]-calls[ip])+' 次调用':'验证误差低 '+fix((1-p[idx]/b[idx])*100,0)+'%',
+ claim:i?'基线到第 40 次才记录到达标，本文在第 30 次已达标。按检查点的调用数计，减少 25%。实际跨过阈值的时刻未知。':'30 次调用后，验证 MAE 从 5.0 降到 3.8 mV，少了 1.2 mV。若预算为 50 次，基线反而低 0.5 mV。',
+ how:'先给完整预算范围和两个方法的全部检查点，再标共同预算或共同门槛。表按检查点保留反向变化。若有多次独立运行，补配对分布、未达标数和重复单位。',
+ caption:i?'Validation MAE versus cumulative simulator calls. Circles identify the first recorded checkpoint meeting the 4 mV target for each method.':'Validation MAE at five matched call budgets for one calibration task. The vertical line marks 30 calls. Lines connect recorded checkpoints.',
+ sentence:i?'The proposed method first met the 4 mV validation target at a recorded checkpoint of 30 calls, compared with 40 for the baseline.':'At 30 simulator calls, validation MAE fell from 5.0 to 3.8 mV. At 50 calls, the baseline achieved a lower MAE (2.7 versus 3.2 mV).',
+ limit:'检查点离散，不能从连线推断精确达标时刻。验证集用于判断何时停止，推广性另查独立测试。单次运行不支持稳定加速。',
+ sourceLabel:'合成教学数据 · 两个比较使用同一组原值'};
+ }},
+ coverage:{title:'多完成的任务来自哪里？',origin:'合成示例 · 8 个任务',opts:['全部任务','仅看双方通过'],make(i){
+ const b=[4.3,2.8,2.3,4.5,6.4,null,7.1,6.9],p=[3.2,2.8,3.7,6.1,3.9,4.2,4.0,5.4],ok=v=>v!==null&&v<=5;
+ const rows=b.map((v,k)=>({key:'T'+(k+1),b:v,p:p[k],bs:ok(v),ps:ok(p[k])}));
+ const both=rows.filter(r=>r.bs&&r.ps),gain=rows.filter(r=>!r.bs&&r.ps),loss=rows.filter(r=>r.bs&&!r.ps);
+ const nB=both.length+loss.length,nP=both.length+gain.length;
+ const pretty=v=>v===null?'超时':fix(v,1);
+ let g=text(10,22,'MAE (mV)   /   pass at ≤ 5 mV',ink,16,'start',600)+text(598,22,i?'K = 3':'N = 8',blue,17,'end',700);
+ for(let j=0;j<2;j++)g+=text(7,96+j*69,j?'Proposed':'Baseline',j?blue:muted,15,'start',600);
+ rows.forEach((r,k)=>{
+ const x=99+k*64,active=!i||r.bs&&r.ps;
+ g+=text(x+28,53,r.key,active?ink:'#717b82',15,'middle',600);
+ [r.b,r.p].forEach((v,j)=>{
+ const y=65+j*69,c=ok(v)?blue:cost;
+ g+=rect(x,y,57,52,!active?'#f1f2f3':v===null?'url(#hatch)':ok(v)?'#e8f1fb':'#fff2ed',active?c:'#d4d8dd',3);
+ if(!active) g+=text(x+28,y+30,'—',muted,17,'middle');
+ else if(v===null)g+=rect(x+1,y+13,55,27,'#ffffff')+text(x+28,y+31,'Timeout',ink,13,'middle',600);
+ else g+=text(x+28,y+22,fix(v,1),c,16,'middle',700)+text(x+28,y+40,ok(v)?'pass':'fail',c,13,'middle',500);
+ });
+ if((r.ps!==r.bs)&&active)g+=text(x+28,209,r.ps?'Gain':'Loss',r.ps?blue:cost,14,'middle',600);
+ });
+ return {
+ svg:wrap(g,this.title,'SYNTHETIC DATA   /   '+(i?'dashes mark tasks excluded by this filter':'same eight tasks and criterion, no comparable runtimes'),240),
+ read:i?'灰色横杠是本次筛选隐藏的任务。回到全部任务后才能解释总体覆盖。':'基线在 T6 超时，不能填成零误差。新增 T5、T6、T7，同时失去 T4。其余一项 T8 两法都未过。',
+ tableTitle:i?'只对双方通过的任务比较 MAE（mV）':'全体任务　通过、失去和未完成',
+ table:i?[['任务','基线','本文','差值'],...both.map(r=>[r.key,pretty(r.b),pretty(r.p),fix(r.p-r.b,1)])]:[['总数','双方通过','仅本文','仅基线','均未过'],[rows.length,both.length,gain.length,loss.length,rows.length-both.length-gain.length-loss.length]],sel:i?null:0,
+ note:i?'K = 3。这个交集里一项改善、一项不变、一项退化。若比较所有有读数的任务，基线超时的一项没有读数，其余 7 项可配对。':'N = 8。所有任务采用相同验收阈值。超时是已记录的失败状态，与没有测试不同。示例未提供同口径计时。',
+ judge:i?'有效样本已变 · 不能用来报完成率':'通过标准一致 · 分母固定为全部任务',
+ answer:i?'只剩 '+both.length+' 个共同通过的任务':nB+'/8 → '+nP+'/8，增加 '+fix(100*(nP-nB)/8,0)+' 个百分点',
+ claim:i?'交集可用于比较双方都交付时的误差。它无法说明其余 5 个任务，也不能证明全部任务精度改善。':'新增 '+gain.length+' 项，丢失 '+loss.length+' 项，净增加 '+(gain.length-loss.length)+' 项。覆盖有所扩大，仍有基线能完成而本文失败的任务。',
+ how:'用一致的行列顺序画状态矩阵，标掉点和回退。旁边的表同时保留总数与成功交集。无公平计时时，突出达到同一要求的任务和用途。',
+ caption:i?'Mean absolute errors for tasks completed by both workflows (3 of 8). Dashes indicate tasks outside this subset.':'Outcomes for eight synthetic tasks at a common 5 mV MAE threshold. A timeout counts as an unsuccessful task and has no measured error.',
+ sentence:i?'Among the three tasks completed by both workflows, the error decreased for one task, increased for one and remained unchanged for one.':'The proposed workflow met the criterion on six of eight tasks, compared with four for the baseline. It recovered three tasks and missed one that the baseline completed.',
+ limit:'新增覆盖支持完成率的变化。总耗时、吞吐量和人力成本各需对应记录。不可按仅成功的交集推算总体表现。',
+ sourceLabel:'与配对脚本的演示数据一致'};
+ }}
+};
+let active='power',chosen=0,current,mono=false;
+function download(content,mime,suffix){
+ const a=document.createElement('a'),href=URL.createObjectURL(new Blob([content],{type:mime}));
+ a.href=href;a.download='DMS-'+active+'-'+(chosen+1)+suffix;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(href),1500);$('message').textContent='已准备 '+suffix.slice(1).toUpperCase();
+}
+function zoom(on){
+ $('plot').classList.toggle('enlarged',on);
+ $('plot').scrollLeft=0;
+ $('zoom').textContent=on?'显示全图':'放大图';
+ $('zoom').setAttribute('aria-pressed',String(on));
+ $('message').textContent=on?'左右滑动查看细节':'';
+}
+$('zoom').onclick=()=>zoom(!$('plot').classList.contains('enlarged'));
+function draw(){
+ zoom(false);
+ const c=charts[active],d=c.make(chosen);
+ current=d;
+ $('question').textContent=c.title;
+ $('origin').textContent=c.origin;
+ $('origin').classList.toggle('synthetic',!d.source);
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.id===active)));
+ document.querySelectorAll('#switches button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)));
+ $('plot').innerHTML=d.svg;
+ for(const id of ['read','note','judge','answer','claim','how','caption','sentence','limit'])$(id).textContent=d[id];
+ const [head,...rows]=d.table;
+ $('data').innerHTML='<caption>'+esc(d.tableTitle)+'</caption><thead><tr>'+head.map(t=>'<th scope="col">'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,j)=>'<tr data-sel="'+(Array.isArray(d.sel)?d.sel.includes(j):j===d.sel)+'">'+r.map((t,k)=>k?'<td>'+esc(t)+'</td>':'<th scope="row">'+esc(t)+'</th>').join('')+'</tr>').join('')+'</tbody>';
+ $('source').replaceChildren();
+ const anchor=document.createElement(d.source?'a':'span');
+ if(d.source)anchor.href='library.html#'+d.source+'/课题组论文逐图对读.html';
+ anchor.textContent=d.sourceLabel;$('source').append(anchor);$('message').textContent='';
+}
+function select(){
+ const key=location.hash.slice(1);
+ active=Object.hasOwn(charts,key)?key:'power';chosen=0;
+ $('switches').replaceChildren();
+ charts[active].opts.forEach((label,j)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=label;
+ b.onclick=()=>{chosen=j;draw()};$('switches').append(b)
+ });
+ draw();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ if(active===b.id){chosen=0;draw();return}
+ try{history.replaceState(null,'','#'+b.id);select()}catch{location.hash=b.id}
+});
+$('grade').onclick=()=>{
+ mono=!mono;document.body.classList.toggle('gray',mono);
+ $('grade').textContent=mono?'恢复彩色':'查看灰度';$('grade').setAttribute('aria-pressed',String(mono))
+};
+$('vector').onclick=()=>{
+ let svg=current.svg;
+ if(mono)svg=svg.replace(/#[0-9a-fA-F]{6}/g,hex=>{
+ const weighted=Math.round([1,3,5].reduce((sum,start,i)=>sum+[0.299,0.587,0.114][i]*parseInt(hex.slice(start,start+2),16),0));
+ return '#'+weighted.toString(16).padStart(2,'0').repeat(3)});
+ download(svg,'image/svg+xml;charset=utf-8','.svg')
+};
+$('tablefile').onclick=()=>{
+ const label=charts[active].origin+' / '+charts[active].opts[chosen];
+ const csv=[[...current.table[0],'来源与条件','表注'],...current.table.slice(1).map(r=>[...r,label,current.note])].map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ download('\uFEFF'+csv,'text/csv;charset=utf-8','.csv')
+};
+window.addEventListener('hashchange',select);select();
+</script>
+</body>
+</html>

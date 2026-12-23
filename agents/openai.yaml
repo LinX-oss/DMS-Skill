@@ -1,0 +1,4 @@
+interface:
+  display_name: "DMS-Skill · 通用论文写作与绘图"
+  short_description: "从主图和对照表凸显相对基线的优势，按课题组风格写作、适配刊会和修回"
+  default_prompt: "用 $cryo-paper-writing 为这篇研究选一个公平的基线，先给主图和对照表、图注与结果句，再据此安排全文，指出代价和最关键的补证。"

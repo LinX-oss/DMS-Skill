@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>DMS · 从原图写到论文结论</title>
+<style>
+:root{--ink:#152f39;--dim:#4d6570;--green:#095f5e;--weak:#e6f2ef;--rule:#ccdcd8;--accent:#964917;--sand:#fbf3e8;--paper:#fff;--focus:#b85616}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.7 "Microsoft YaHei","PingFang SC",sans-serif;background:#f3f5f1;color:var(--ink);overflow-wrap:anywhere}
+a{color:var(--green);text-decoration:underline;text-decoration-color:#8bb2b1;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+button,select{cursor:pointer;color:var(--ink);font:inherit;font-size:14px;line-height:1.55;background:#fff;border:1px solid #b5c9c7;border-radius:6px;padding:8px 12px;min-height:38px}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button:hover{border-color:var(--green);background:#f4faf8}
+button[aria-pressed="true"],.primary{background:var(--green);border-color:var(--green);color:white}
+[hidden]{display:none!important}
+main{max-width:1390px;margin:0 auto;padding:22px clamp(15px,4vw,58px) 48px}
+header,.bar,.heading,.label,.ribbon,.pager,footer{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header{border-top:4px solid var(--green);padding:13px 0 12px}
+header b{font-weight:600;letter-spacing:.05em}
+header a,.meta,.label a,.bar a,.by,.jump,footer,.step{font-size:14px}
+.brow{color:var(--green);margin-right:10px;font-weight:750;letter-spacing:.14em}
+.meta,footer,.by{color:var(--dim)}
+.bar{padding:11px 13px;background:#e3ede9;border:1px solid var(--rule);border-radius:7px;gap:8px}
+.pager{gap:6px;flex:1 1 450px}
+select{flex:1;min-width:0;max-width:540px;font-weight:600}
+.heading{align-items:flex-start;margin:21px 0 4px}
+h1,h2,h3,p,figure{margin:0}
+h1{line-height:1.37;font-size:clamp(23px,2.4vw,33px);margin:5px 0 10px;font-weight:700;letter-spacing:.01em}
+h2{font-size:18px;line-height:1.5}
+h3{font-size:16px}
+#bridge{max-width:72em;font-size:16px;line-height:1.75}
+.step{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
+.grid{margin:18px 0;display:grid;grid-template-columns:1.12fr 1fr;gap:16px;align-items:start}
+.card{background:white;border:1px solid var(--rule);border-radius:9px;padding:clamp(14px,1.6vw,22px);min-width:0;box-shadow:0 2px 3px #0b36280a}
+.label{margin-bottom:13px;align-items:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{padding:6px 10px;font-size:14px;min-height:36px}
+.imagebtn{border:0;background:transparent;display:block;padding:0;width:100%;margin:0;cursor:zoom-in;min-height:0}
+.imagebtn:hover{background:#fff;outline:1px solid #b6ceca}
+.imagebtn img{width:100%;height:auto;max-height:clamp(320px,48vh,500px);object-fit:contain;display:block}
+#evidence{margin:13px 0 9px}
+#mark{padding:9px 0 4px;border-top:1px solid #e0e9e6;line-height:1.65;font-size:15px}
+#mark b,.step span{display:inline-block;color:var(--green);margin-right:7px}
+#source{display:flex;flex-direction:column;gap:9px}
+#source .imagebtn img{max-height:350px}
+#source .imagebtn+button{border-top:1px dashed var(--rule);padding-top:8px}
+#pages{display:flex;gap:10px}
+.section{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.section h3{margin-bottom:7px}
+.choice{display:flex;align-items:baseline;gap:10px;padding:11px 13px;font-size:15px;text-align:left;line-height:1.65;width:100%;margin:8px 0;background:white}
+.choice span:first-child{font-weight:700;color:var(--green)}
+.choice.good{background:#e7f6ef;border-color:#1c7068;color:#124e47}
+.choice.bad{background:#fff0e6;border-color:#c37643;color:#733d1b}
+#feedback{background:#f2f6f4;padding:10px 13px;border-radius:5px;font-size:15px}
+#feedback b{color:var(--green);display:block;margin-bottom:4px}
+#feedback[data-ok="false"] b{color:#98411b}
+#redo{padding:3px 9px;font-size:13px;min-height:30px}
+#guide{min-height:142px}
+#guide small{display:block;color:var(--dim);font-size:13px;margin:8px 0}
+#syntax{font:18px/1.45 Georgia,"Times New Roman",serif;color:#74431c;margin:5px 0}
+#comment{font-size:15px}
+#learn{display:grid;gap:26px;grid-template-columns:1.45fr 1fr;position:relative;border-top:3px solid var(--green)}
+#learn h2{margin-bottom:8px}
+#example{font:19px/1.55 Georgia,"Times New Roman",serif;letter-spacing:.006em}
+.move{border-left:1px solid var(--rule);padding-left:23px}
+#transfer{font-size:16px}
+details{margin-top:18px;border-top:1px solid var(--rule);padding:12px 0;color:var(--dim);font-size:14px}
+details p{max-width:72em;margin:9px 0}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+#directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+#directory button{text-align:left}
+footer{padding:12px 0}
+dialog{max-width:min(98vw,1480px);max-height:96vh;padding:12px 16px;border-radius:9px;border:1px solid var(--rule);color:var(--ink);width:fit-content}
+dialog::backdrop{background:#0e2026a6}
+dialog .ribbon{margin-bottom:8px;font-size:14px}
+#big{overflow:auto;max-height:78vh;max-width:90vw}
+#big img{display:block;width:auto;max-height:76vh;max-width:100%;margin:auto}
+#big.full img{max-height:none;max-width:none}
+dialog button{min-height:34px;padding:6px 9px}
+@media(max-width:905px){.grid,#learn{grid-template-columns:1fr}.move{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:15px}#directory{grid-template-columns:repeat(2,minmax(0,1fr))}.imagebtn img{max-height:440px}.bar a{font-size:13px}}
+@media(max-width:560px){main{padding:10px 12px 32px}.bar{padding:8px 10px}header{gap:3px}header b{font-size:15px}header a{font-size:13px}.heading{margin-top:16px}.by{font-size:13px}#bridge{font-size:15px}.pager{display:grid;grid-template-columns:1fr 1fr}.pager select{grid-row:1;grid-column:1/-1;width:100%;padding:6px}.pager button{padding:4px;min-height:34px}.card{padding:13px}.grid{margin:14px 0}#directory{grid-template-columns:1fr}.label{gap:7px}.label h2{font-size:17px}#example{font-size:18px}.tabs button{padding:6px 8px;font-size:13px}dialog{padding:9px}}
+@media print{body{background:white}main{max-width:none;padding:0}.bar,header a,.choice,#redo,details,footer,#tabs,#stepper,dialog{display:none!important}.card{box-shadow:none;break-inside:avoid}.grid{grid-template-columns:1fr 1fr}.imagebtn img{max-height:250px}}
+</style>
+</head>
+<body>
+<main>
+<header><b><span class="brow">DMS</span>从原图写到论文结论</b><a href="课题组论文分类.html?unit=endings">全部 39 篇首尾索引 ↗</a></header>
+<div class="bar"><div class="pager"><button id="prev">← 上一篇</button><select id="choose" aria-label="选择重点论文"></select><button id="next">下一篇 →</button></div><a id="whole">展开第四、五部分</a><a id="file" target="_blank" rel="noopener">查看原文 ↗</a></div>
+<div class="heading"><div class="step" id="which"></div><div class="by" id="who"></div></div>
+<h1 id="question"></h1>
+<p id="bridge"></p>
+<div class="grid">
+<section class="card" aria-labelledby="eTitle">
+<div class="label"><h2 id="eTitle">先读关键图表</h2><a id="page" target="_blank" rel="noopener"></a></div>
+<div id="tabs" class="tabs" role="group" aria-label="更换图表"></div>
+<figure id="evidence"></figure>
+<p id="mark"></p>
+<div class="section">
+<div class="ribbon"><h3>图表支持哪一句？</h3><button id="redo" hidden>再判一次</button></div>
+<div id="choices"></div><div id="feedback" hidden aria-live="polite"></div>
+</div>
+</section>
+<section class="card" aria-labelledby="rTitle">
+<div class="label"><h2 id="rTitle">回到原文收尾</h2><span id="pages"></span></div>
+<div id="source"></div>
+<div class="section">
+<h3>逐句看作者怎样推进</h3>
+<div class="tabs" id="stepper" role="group" aria-label="选择原句"></div>
+<div id="guide" aria-live="polite"><small id="loc"></small><p id="syntax" lang="en"></p><p id="comment"></p></div>
+</div>
+</section>
+</div>
+<section class="card" id="learn">
+<div><h2>按证据重写 <span class="meta"> · 自拟英文</span></h2><p id="example" lang="en"></p></div>
+<div class="move"><h2>换到自己的论文</h2><p id="transfer"></p></div>
+</section>
+<details id="more"><summary>全部重点案例与使用说明</summary><div id="directory"></div>
+<p>先读左侧图表及图注，试选一句，再和结论原段核对。窄屏向下滚动查看原段。点图或原段可放大。跨页、跨栏处按阅读顺序排列。页号从 PDF 第一页起算。原件跳页效果取决于本机阅读器。</p>
+<p>逐句栏保留句首定位和讲解，棕色英文是压缩的语法提示。练习选项、点评和英文重写供学习，文献原句请见上方原段。第五部分仍有技术内容时，本页展示实际结论。完整第五部分见上方“展开第四、五部分”。</p>
+<p>本机节选用于组内阅读。前六篇有 Chang He 署名，其中 R12 和 R35 为一作。另九篇按 Xufeng Kou 明列通讯或通讯邮箱选取。署名只界定样本，不能推定句子的具体执笔者。投稿格式另按目标刊会核查。</p>
+<p><b>本文来源　</b><span id="title" lang="en"></span></p></details>
+<footer><span>图表与原段均来自本机 PDF　·　点击原图可放大</span><button id="continue" class="primary">下一篇 →</button></footer>
+</main>
+<dialog id="viewer" aria-label="放大阅读"><div class="ribbon"><b id="modalTitle"></b><button id="zoom">按原始像素查看</button><button id="dismiss">关闭</button></div><div id="big"></div></dialog>
+<script type="application/json" id="data">@LESSONS@</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const lessons=JSON.parse(byId('data').textContent);
+const sub=(id,s)=>{byId(id).textContent=s};
+let current,number,figureNo,stepNo;
+function element(kind,text){const a=document.createElement(kind);if(text!==undefined)a.textContent=text;return a}
+function btn(t,fn){const b=element('button',t);b.type='button';b.onclick=fn;return b}
+function markTab(id,n){[...byId(id).children].forEach((el,k)=>el.setAttribute('aria-pressed',String(n===k)))}
+function route(i){
+ const next=lessons[(i+lessons.length)%lessons.length].key;
+ if(location.hash==='#'+next)draw();else location.hash=next;
+ window.scrollTo(0,0);
+}
+function external(a,p){a.href=current.link+'#page='+p;a.target='_blank';a.rel='noopener'}
+function paperImage(part,caption){
+ const b=btn('',()=>{
+   byId('big').replaceChildren(im.cloneNode());
+   byId('big').classList.remove('full');sub('zoom','按原始像素查看');
+   sub('modalTitle',current.key+'　'+caption+'　p'+part.p);
+   byId('viewer').showModal();
+ });
+ b.className='imagebtn';
+ b.setAttribute('aria-label','放大 '+caption+'，原件第 '+part.p+' 页');
+ const im=element('img');
+ im.src=part.image;im.width=part.width;im.height=part.height;
+ im.alt=current.key+' · '+caption+' · p'+part.p;
+ b.append(im);return b
+}
+function showFigure(k){
+ figureNo=k; const part=current.panels[k];markTab('tabs',k);
+ byId('evidence').replaceChildren(paperImage(part,part.label));
+ byId('mark').replaceChildren(element('b','读图'),part.hint);
+ external(byId('page'),part.p);sub('page','原图 p'+part.p+' ↗');
+}
+function showSentence(k){
+ stepNo=k;const line=current.notes[k];markTab('stepper',k);
+ sub('loc',line.block+' · '+line.number+' · '+line.where+'　'+line.cue+'…');
+ sub('syntax',line.english);sub('comment',line.comment);
+}
+function respond(k){
+ const ok=k===current.answer;
+ const list=[...byId('choices').children];
+ list.forEach((c,i)=>{
+  c.removeAttribute('aria-current');c.className='choice';
+  c.firstChild.textContent=i===0?'A':'B';
+  if(i===current.answer){c.classList.add('good');c.firstChild.textContent+=' ✓'}
+  else if(i===k){c.classList.add('bad');c.firstChild.textContent+=' ×'}
+  if(i===k)c.setAttribute('aria-current','true');
+ });
+ const f=byId('feedback');f.hidden=false;f.dataset.ok=String(ok);byId('redo').hidden=false;
+ f.replaceChildren(element('b',ok?'这句有据可查':'核对比较条件与证据来源'),current.why);
+}
+function newQuiz(){
+ byId('feedback').hidden=true;byId('feedback').replaceChildren();byId('redo').hidden=true;
+ byId('choices').replaceChildren(...current.options.map((o,i)=>{
+  const b=btn('',()=>respond(i));b.className='choice';
+  b.append(element('span',i===0?'A':'B'),element('span',o));return b
+ }));
+}
+function draw(){
+ number=Math.max(0,lessons.findIndex(r=>r.key===location.hash.slice(1)));
+ current=lessons[number];const t=current;
+ if(byId('viewer').open)byId('viewer').close();
+ byId('choose').value=t.key;byId('more').open=false;
+ sub('question',t.question);sub('bridge',t.before);
+ sub('which',String(number+1).padStart(2,'0')+' / '+lessons.length+'　·　'+t.key+'　·　'+t.venue+' '+t.year);
+ sub('who','首位作者 '+t.first+'　·　'+t.item);
+ byId('whole').href='课题组论文分类.html?unit=fourfive&q='+t.key+'&open=pair#paper-'+t.key;
+ byId('file').href=t.link;byId('file').title=t.title;sub('title',t.title);
+ byId('tabs').replaceChildren(...t.panels.map((g,i)=>btn(g.label,()=>showFigure(i))));
+ showFigure(0);newQuiz();
+ byId('pages').replaceChildren(...[...new Set(t.ending.map(s=>s.p))].map(n=>{
+  const a=element('a','原段 p'+n+' ↗');external(a,n);return a
+ }));
+ byId('source').replaceChildren(...t.ending.map((s,k)=>paperImage(s,'结尾原文'+(t.ending.length===1?'':' '+(k+1)))));
+ const multiple=new Set(t.notes.map(l=>l.block)).size>1;
+ byId('stepper').replaceChildren(...t.notes.map((s,i)=>{
+  const label=(multiple?s.block+' · ':'')+s.number+((t.key==='R10'&&i===3)?' 资助':'');
+  const b=btn(label,()=>showSentence(i));b.title=s.cue+'…';return b
+ }));
+ showSentence(0);
+ sub('example',t.example);sub('transfer',t.move);
+ sub('continue','下一篇　'+lessons[(number+1)%lessons.length].key+' →');
+ markTab('directory',number);
+ document.title=t.key+' · '+t.item+' | DMS 从原图写到结论';
+}
+lessons.forEach((s,k)=>{
+ const n=s.key+'　'+s.item+' · '+s.venue;
+ const op=element('option',n);op.value=s.key;byId('choose').append(op);
+ byId('directory').append(btn(n,()=>route(k)));
+});
+byId('choose').onchange=e=>route(lessons.findIndex(s=>s.key===e.target.value));
+byId('prev').onclick=()=>route(number-1);
+byId('next').onclick=byId('continue').onclick=()=>route(number+1);
+byId('redo').onclick=()=>{newQuiz();byId('choices').children[0].focus({preventScroll:true})};
+byId('zoom').onclick=()=>{const state=byId('big').classList.toggle('full');sub('zoom',state?'适合窗口':'按原始像素查看')};
+byId('dismiss').onclick=()=>byId('viewer').close();
+byId('viewer').onclick=e=>{if(e.target===byId('viewer'))byId('viewer').close()};
+window.addEventListener('hashchange',draw);
+draw();
+</script>
+</body>
+</html>
